@@ -1,0 +1,58 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class CircularQueue {
+private:
+    vector<int> data;
+    int capacity;   // total capacity
+    int frontIdx;   // index of front element
+    int size;        // current number of elements
+
+public:
+    CircularQueue(int k) : data(k), capacity(k), frontIdx(0), size(0) {
+    }
+
+    bool enqueue(int x) {
+        if (isFull()) {
+            return false;
+        }
+        int rearIdx = (frontIdx + size) % capacity;
+        data[rearIdx] = x;
+        size++;
+        return true;
+    }
+
+    bool dequeue() {
+        if (isEmpty()) {
+            return false;
+        }
+        // “Remove” the front by advancing frontIdx
+        frontIdx = (frontIdx + 1) % capacity;
+        size--;
+        return true;
+    }
+
+    int Front() {
+        if (isEmpty()) {
+            return -1;  // or throw exception
+        }
+        return data[frontIdx];
+    }
+
+    int Rear() {
+        if (isEmpty()) {
+            return -1;
+        }
+        int rearIdx = (frontIdx + size - 1) % capacity;
+        return data[rearIdx];
+    }
+
+    bool isEmpty() {
+        return (size == 0);
+    }
+
+    bool isFull() {
+        return (size == capacity);
+    }
+};
